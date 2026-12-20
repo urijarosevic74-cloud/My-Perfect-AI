@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>My Perfect AI</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:linear-gradient(135deg,#f5f3ff,#ede9fe 50%,#e0e7ff);color:#1e1b4b;min-height:100vh;padding:16px 16px 40px}
+.wrap{max-width:480px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.dot{width:32px;height:32px;border-radius:50%;background:linear-gradient(45deg,#fb7185,#8b5cf6);display:flex;align-items:center;justify-content:center}
+.dot::after{content:"";width:12px;height:12px;background:#fff;border-radius:50%}
+.badge{background:#fff;padding:6px 14px;border-radius:99px;font-size:12px;font-weight:700;box-shadow:0 6px 15px rgba(30,27,75,.07);display:flex;align-items:center;gap:6px}
+.g-dot{width:8px;height:8px;border-radius:50%;background:#34d399}
+h1{font-size:26px;font-weight:800;line-height:1.2;margin-bottom:8px}
+.sub{font-size:13px;color:#475569;line-height:1.45;margin-bottom:18px}
+.hero{position:relative;background:rgba(255,255,255,.9);border-radius:24px;padding:20px;display:flex;justify-content:center;align-items:center;margin-bottom:20px;box-shadow:0 15px 30px rgba(109,40,217,.1)}
+.tag{position:absolute;background:#fff;padding:7px 11px;border-radius:14px;box-shadow:0 8px 20px rgba(30,27,75,.08);font-size:11px;font-weight:800}
+.tag span{display:block;font-size:10px;font-weight:500;color:#94a3b8}
+.t1{top:-10px;left:12px}.t2{bottom:-10px;right:12px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.tbtn{border:none;padding:14px 10px;border-radius:14px;font-size:13px;font-weight:700;cursor:pointer;transition:transform .15s}
+.tbtn:active{transform:scale(.97)}
+.act{background:linear-gradient(135deg,#a78bfa,#8b5cf6);color:#fff;box-shadow:0 8px 18px rgba(139,92,246,.35)}
+.inact{background:#fff;color:#1e1b4b;box-shadow:0 6px 14px rgba(30,27,75,.06)}
+.card{background:rgba(255,255,255,.92);border-radius:24px;padding:20px;box-shadow:0 15px 35px rgba(109,40,217,.1)}
+.card h2{font-size:16px;font-weight:800;margin-bottom:4px}
+.card p{font-size:12px;color:#64748b;margin-bottom:14px;line-height:1.4}
+textarea{width:100%;border:1.5px solid #ede9fe;border-radius:16px;padding:12px;font-size:16px;font-family:inherit;color:#1e1b4b;background:#fff;resize:none;margin-bottom:14px;outline:none}
+textarea:focus{border-color:#8b5cf6}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;border:none;padding:15px;border-radius:14px;font-size:14px;font-weight:700;background:linear-gradient(135deg,#a78bfa,#8b5cf6);color:#fff;box-shadow:0 8px 20px rgba(139,92,246,.35);cursor:pointer}
+.btn:active{transform:scale(.98)}
+.btn2{display:inline-block;margin-top:10px;padding:11px 16px;background:#fff;color:#6d28d9;border:1px solid #ede9fe;border-radius:12px;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer}
+.hide{display:none}
+.res{margin-top:16px;text-align:center}
+.rimg{width:100%;border-radius:16px;margin-top:8px}
+.tout{background:#fff;border:1px solid #ede9fe;border-radius:16px;padding:14px;font-size:14px;line-height:1.5;text-align:left;white-space:pre-wrap}
+.load{font-size:13px;font-weight:700;color:#7c3aed;padding:14px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px;padding-top:16px;border-top:1px dashed #c4b5fd}
+.snum{font-size:18px;font-weight:800}.slbl{font-size:11px;color:#64748b;line-height:1.25;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="logo"><div class="dot"></div><span>My Perfect AI</span></div>
+<div class="badge"><span class="g-dot"></span><span>Лимит: <b id="lim" style="color:#7c3aed">10</b> / 10</span></div>
+</header>
+<h1>Умные нейросети<br>рядом с вами</h1>
+<p class="sub">Без очередей, ключей и цензуры. Создадим фото, видео или текст за пару секунд прямо с телефона.</p>
+<div class="hero">
+<div class="tag t1">🟢 Генерация<span>за 5 секунд</span></div>
+<svg width="92" height="92" viewBox="0 0 120 120" fill="none">
+<defs><linearGradient id="g" x1="20" y1="15" x2="100" y2="105" gradientUnits="userSpaceOnUse"><stop stop-color="#C4B5FD"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs>
+<circle cx="60" cy="60" r="46" fill="url(#g)"/><ellipse cx="44" cy="36" rx="14" ry="7" transform="rotate(-25 44 36)" fill="#fff" fill-opacity=".35"/>
+<circle cx="44" cy="54" r="6" fill="#1E1B4B"/><circle cx="46" cy="52" r="2" fill="#fff"/>
+<circle cx="76" cy="54" r="6" fill="#1E1B4B"/><circle cx="78" cy="52" r="2" fill="#fff"/>
+<path d="M51 67C53.5 71 66.5 71 69 67" stroke="#1E1B4B" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="44" y="80" width="32" height="22" rx="8" fill="#fff"/><circle cx="60" cy="91" r="6" fill="#6EE7B7"/>
+<path d="M60 88V94M57 91H63" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+</svg>
+<div class="tag t2">✅ Без API-ключей<span>мягкий подход</span></div>
+</div>
+<div class="tabs">
+<button type="button" onclick="tab('img')" id="b-img" class="tbtn act">🎨 Фото по тексту</button>
+<button type="button" onclick="tab('txt')" id="b-txt" class="tbtn inact">✍️ Текст без цензуры</button>
+<button type="button" onclick="tab('t2v')" id="b-t2v" class="tbtn inact">🎬 Видео по тексту</button>
+<button type="button" onclick="tab('i2v')" id="b-i2v" class="tbtn inact">🖼️ Видео по фото</button>
+</div>
+<section id="p-img" class="card pnl">
+<h2>Создать изображение</h2>
+<p>Опишите сцену, стиль или персонажа любыми словами.</p>
+<textarea id="ip" rows="3" placeholder="Например: милый фиолетовый робот в уютном кафе..."></textarea>
+<button type="button" onclick="genImg()" class="btn">Сгенерировать фото</button>
+<div id="ires" class="res hide">
+<div id="iload" class="load">Рисуем вашу картинку...</div>
+<img id="oimg" class="rimg hide" alt="Результат">
+<a id="dl" download="my-perfect-ai.jpg" target="_blank" class="btn2 hide">Скачать картинку ⬇️</a>
+</div>
+</section>
+<section id="p-txt" class="card pnl hide">
+<h2>Написание текстов</h2>
+<p>Свободный генератор историй, постов, идей и сценариев.</p>
+<textarea id="tp" rows="3" placeholder="Напишите ваш запрос здесь..."></textarea>
+<button type="button" onclick="genTxt()" class="btn">Получить текст</button>
+<div id="twrap" class="res hide">
+<div id="tout" class="tout"></div>
+<button type="button" onclick="cp()" id="cbtn" class="btn2">Скопировать текст 📋</button>
+</div>
+</section>
+<section id="p-t2v" class="card pnl hide" style="text-align:center">
+<h2>Видео по промпту</h2>
+<p>Выберите модель для создания видео по тексту:</p>
+<button type="button" onclick="go('t2v_1')" class="btn">Wan 2.1 Fast (Text-to-Video) ↗</button>
+<button type="button" onclick="go('t2v_2')" class="btn2" style="width:100%">LTX Video Distilled ↗</button>
+</section>
+<section id="p-i2v" class="card pnl hide" style="text-align:center">
+<h2>Видео по фото и промпту</h2>
+<p>Выберите модель для оживления фотографии:</p>
+<button type="button" onclick="go('i2v_1')" class="btn">Wan 2.2 Faster (Image-to-Video) ↗</button>
+<button type="button" onclick="go('i2v_2')" class="btn2" style="width:100%">Stable Video Diffusion ↗</button>
+</section>
+<div class="stats">
+<div><div class="snum">4</div><div class="slbl">режима работы нейросетей</div></div>
+<div><div class="snum">10</div><div class="slbl">бесплатных запросов в день</div></div>
+<div><div class="snum">0 ₽</div><div class="slbl">без ключей и подписок</div></div>
+</div>
+</div>
+<script>
+var MAX=10;
+function getLim(){var d=new Date().toDateString(),o={};try{o=JSON.parse(localStorage.getItem('mpai_lim')||'{}')}catch(e){}if(o.d!==d){o={d:d,l:MAX};try{localStorage.setItem('mpai_lim',JSON.stringify(o))}catch(e){}}return o}
+function ui(){document.getElementById('lim').textContent=getLim().l}
+function use(){var o=getLim();if(o.l<=0){alert('Дневной лимит (10 запросов) исчерпан!');return false}o.l--;try{localStorage.setItem('mpai_lim',JSON.stringify(o))}catch(e){}ui();return true}
+window.tab=function(id){var p=document.querySelectorAll('.pnl'),b=document.querySelectorAll('.tbtn');for(var i=0;i<p.length;i++)p[i].classList.add('hide');document.getElementById('p-'+id).classList.remove('hide');for(var j=0;j<b.length;j++){b[j].classList.remove('act');b[j].classList.add('inact')}var a=document.getElementById('b-'+id);a.classList.remove('inact');a.classList.add('act')};
+window.genImg=function(){var p=document.getElementById('ip').value.trim();if(!p)return alert('Опишите картинку!');if(!use())return;var box=document.getElementById('ires'),ld=document.getElementById('iload'),im=document.getElementById('oimg'),dl=document.getElementById('dl');box.classList.remove('hide');ld.textContent='Рисуем вашу картинку...';ld.classList.remove('hide');im.classList.add('hide');dl.classList.add('hide');var seed=Math.floor(Math.random()*99999),u='https://image.'+'pollinations.ai/prompt/'+encodeURIComponent(p)+'?seed='+seed+'&width=1024&height=1024&nologo=true';im.onload=function(){ld.classList.add('hide');im.classList.remove('hide');dl.href=u;dl.classList.remove('hide')};im.onerror=function(){ld.textContent='Ошибка загрузки. Попробуйте ещё раз.'};im.src=u};
+window.genTxt=async function(){var p=document.getElementById('tp').value.trim();if(!p)return alert('Введите запрос!');if(!use())return;var w=document.getElementById('twrap'),o=document.getElementById('tout');w.classList.remove('hide');o.textContent='Печатаем ответ...';try{var r=await fetch('https://text.'+'pollinations.ai/'+encodeURIComponent(p));if(!r.ok)throw 0;o.textContent=await r.text()}catch(e){o.textContent='Ошибка соединения. Попробуйте снова.'}};
+window.cp=function(){var t=document.getElementById('tout').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){var b=document.getElementById('cbtn');b.textContent='Скопировано! ✅';setTimeout(function(){b.textContent='Скопировать текст 📋'},2000)})};
+window.go=function(k){var b='https://huggingface.'+'co/spaces/',m={t2v_1:'multimodalart/wan2-1-fast',t2v_2:'Lightricks/LTX-Video-Distilled',i2v_1:'zerogpu-aoti/wan2-2-fp8da-aoti-faster',i2v_2:'multimodalart/stable-video-diffusion'},u=b+m[k],w=window.open(u,'_blank');if(!w)window.location.href=u};
+ui();
